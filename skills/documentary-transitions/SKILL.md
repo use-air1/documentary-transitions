@@ -1,0 +1,15 @@
+---
+name: documentary-transitions
+description: Select and render restrained documentary cuts and transitions between supplied A/B media, with a distinct synchronized original Foley cue per preset, editable WAV stem or mute, and real source-audio J/L-cut handles. Use for scene changes, archival montage, photo transitions, match cuts, cinematic camera transitions and sound-on editing proofs; not for general music, unrelated text animation or single-shot effects.
+---
+# Documentary Transitions
+Choose movement and sound from the editorial reason for the cut, not from novelty. Use one motivated transition between scenes, not a chain of whooshes. A clean silent cut often wins on a face, testimony, sensitive archive or dialogue. Do not fabricate chronology, physical adjacency, a recording artifact or source authenticity. Preserve credits.
+1. Review the exact source A/B clips and identify the intended boundary. Pick from the machine-readable catalog using `python engine/render.py list` (paths are relative to this skill directory). Read the preset's use and avoid conditions with `python engine/render.py info film-shutter`.
+2. Confirm source handles and visual alignment. This renderer creates a short standalone transition segment from the **tail of A and head of B**, not a whole timeline. If the clips share neither motion nor motif use a clean cut instead. Semantic geometry/action/color match requires actually matching media; code is not automatic computer vision.
+3. For masked treatments, supply a real aligned grayscale matte, use a tracked matte workflow outside the skill if the subject moves, or explicitly request --design-only. The two normalized anchor options specify corresponding points for the focal and archival detail presets. The 14 direct-cut editorial recipes are intentionally identical in visual algorithm; their source relation and sound differ. Render a proof with source media, example:
+   ```bash
+   python engine/render.py render film-shutter --a a.mp4 --b b.mp4 --output transition.mp4 --stem transition-sfx.wav
+   ```
+   No A/B means an original illustrative demo. Source audio is never modified or included in this render; the MP4 contains ONLY the generated sound. WAV stem is sample-aligned with entire segment. Use --mute for a silent cue, --sfx-db -30 to lower peak, --sfx-offset -0.08 to lead the visual. Original cue is neither a licensed stock effect nor a recording of an actual event.
+4. For a real J-cut, L-cut, or source sound bridge, use `python engine/handles.py j-cut --a a.mp4 --b b.mp4 --output-dir audio-handles`. It exports separately editable original tracks and timing metadata. Listen for natural phrase boundaries; do not replace source dialogue with effects.
+5. Check exact frames immediately before and after the transition, read all credits, and listen at normal level against narration. Avoid flashing treatments in photosensitive material. Review source handling and options in the package README. Deliver the actual rendered segment, WAV and parameter record when useful; never claim NLE interchange or native plugin activation without testing it.
